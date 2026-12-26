@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Severe Theme (Dark Default) */
+  --background: #000000;
+  --foreground: #e5e5e5;
+
+  --muted: #171717;
+  --muted-foreground: #737373;
+
+  --border: #262626;
+  --input: #262626;
+
+  --primary: #e5e5e5;
+  --primary-foreground: #000000;
+
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ffffff;
+
+  --font-geist-sans: "Arial", sans-serif;
+  /* Placeholder until fonts loaded */
+  --font-geist-mono: "Courier New", monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  @apply antialiased;
+}
+
+/* Utilities */
+.container-centered {
+  @apply max-w-md mx-auto px-4 min-h-screen flex flex-col;
+}
+
+.btn-primary {
+  @apply bg-primary text-primary-foreground px-4 py-3 text-sm font-medium tracking-wide hover:opacity-90 transition-opacity uppercase text-center;
+}
+
+.btn-secondary {
+  @apply border border-border text-foreground px-4 py-3 text-sm font-medium tracking-wide hover:bg-muted transition-colors uppercase text-center;
+}
+
+.input-field {
+  @apply bg-transparent border-b border-border py-2 text-foreground focus:outline-none focus:border-white transition-colors w-full rounded-none placeholder:text-muted-foreground;
+}
